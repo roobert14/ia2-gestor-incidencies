@@ -21,6 +21,7 @@ export function Llistat({ incidencies }) {
                 <td>${escaparHtml(incidencia.assignat)}</td>
                 <td>
                     <a href="#/incidencies/${escaparHtml(incidencia.id)}">Veure</a>
+                    <button type="button" data-action="eliminar" data-id="${escaparHtml(incidencia.id)}">Eliminar</button>
                 </td>
             </tr>
         `;

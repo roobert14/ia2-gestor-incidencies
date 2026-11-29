@@ -1,6 +1,7 @@
 import "./style.css";
 import { vistaSegonsRuta } from "./router.js";
-import { crearIncidencia, editarIncidencia } from "./services/incidenciesService.js";
+import { crearIncidencia, editarIncidencia, eliminarIncidencia } from "./services/incidenciesService.js";
+
 
 const app = document.querySelector("#app");
 
@@ -86,6 +87,22 @@ app.addEventListener("submit", function(event) {
             window.location.hash = `#/incidencies/${id}`;
         }
     }
+});
+
+app.addEventListener("click", function(event) {
+    const boton = event.target.closest('[data-action="eliminar"]');
+
+    if (!boton) return;
+
+    const id = boton.dataset.id;
+
+    if (!confirm("Vols eliminar aquesta incidència?")) {
+        return;
+    }
+
+    eliminarIncidencia(id);
+
+    render();
 });
 
 render();
