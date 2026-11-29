@@ -1,0 +1,107 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+form {
+    max-width: 1100px;
+    max-width: 420px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+header {
+    max-width: 1100px;
+    margin: 0 auto 25px;
+    box-sizing: border-box;
+    background-color: #263445;
+    padding: 20px;
+    color: white;
+}
+
+header h1 {
+    margin-top: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #263445;
+    color: white;
+}
+
+form {
+    background-color: white;
+    padding: 20px;
+    max-width: 500px;
+    border-radius: 6px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+textarea {
+    min-height: 100px;
+}
+
+button {
+    background-color: #263445;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background-color: #40546b;
+}
+
+form a {
+    margin-left: 12px;
+}
