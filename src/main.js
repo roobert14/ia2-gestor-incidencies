@@ -1,8 +1,15 @@
+
 import "./style.css";
+
+import { Llistat } from "./components/Llistat.js";
+import { obtenirIncidencies } from "./services/incidenciesService.js";
 
 const app = document.querySelector("#app");
 
-app.innerHTML = `
-    <h2>Gestor d'incidències</h2>
-    <p>Aplicació en construcció.</p>
-`;
+function render() {
+    app.innerHTML = Llistat({
+        incidencies: obtenirIncidencies()
+    });
+}
+
+render();
