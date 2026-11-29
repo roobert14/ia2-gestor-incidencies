@@ -1,6 +1,11 @@
 import "./style.css";
 import { vistaSegonsRuta } from "./router.js";
-import { crearIncidencia, editarIncidencia, eliminarIncidencia } from "./services/incidenciesService.js";
+import {
+    crearIncidencia,
+    editarIncidencia,
+    eliminarIncidencia,
+    obtenirErrorPersistencia
+} from "./services/incidenciesService.js";
 
 const app = document.querySelector("#app");
 
@@ -9,6 +14,17 @@ let filtreEstat = "tots";
 
 function render(errors = {}, valores = {}) {
     app.innerHTML = vistaSegonsRuta(errors, valores, filtreEstat);
+
+    const mensaje = obtenirErrorPersistencia();
+
+    if (mensaje) {
+        const aviso = document.createElement("p");
+        aviso.className = "error-persistencia";
+        aviso.setAttribute("role", "alert");
+        aviso.textContent = mensaje;
+
+        app.prepend(aviso);
+    }
 }
 
 
@@ -16,7 +32,7 @@ window.addEventListener("hashchange", function() {
     render();
 });
 
-
+// Gestionar la eliminación
 app.addEventListener("click", function(event) {
     const boton = event.target.closest('[data-action="eliminar"]');
 
@@ -28,7 +44,12 @@ app.addEventListener("click", function(event) {
         return;
     }
 
-    eliminarIncidencia(id);
+    const eliminada = eliminarIncidencia(id);
+
+    if (!eliminada) {
+        render();
+        return;
+    }
 
     render();
 });
@@ -99,11 +120,17 @@ app.addEventListener("submit", function(event) {
 
     const ruta = window.location.hash;
 
+
     if (ruta === "#/incidencies/nova") {
         const nuevaIncidencia = crearIncidencia(datosIncidencia);
 
-        window.location.hash = `#/incidencies/${nuevaIncidencia.id}`;
+        if (nuevaIncidencia) {
+            window.location.hash = `#/incidencies/${nuevaIncidencia.id}`;
+        } else {
+            render();
+        }
     }
+
 
     else if (ruta.endsWith("/editar")) {
         const id = ruta.substring(
@@ -115,6 +142,8 @@ app.addEventListener("submit", function(event) {
 
         if (incidencia) {
             window.location.hash = `#/incidencies/${id}`;
+        } else {
+            render();
         }
     }
 });
