@@ -1,6 +1,6 @@
 import "./style.css";
 import { vistaSegonsRuta } from "./router.js";
-import { crearIncidencia } from "./services/incidenciesService.js";
+import { crearIncidencia, editarIncidencia } from "./services/incidenciesService.js";
 
 const app = document.querySelector("#app");
 
@@ -11,7 +11,6 @@ function render(errors = {}, valores = {}) {
 window.addEventListener("hashchange", function() {
     render();
 });
-
 
 app.addEventListener("submit", function(event) {
     const formulario = event.target.closest('form[data-action="desar"]');
@@ -57,15 +56,36 @@ app.addEventListener("submit", function(event) {
         return;
     }
 
-    const nuevaIncidencia = crearIncidencia({
+
+    const datosIncidencia = {
         titol: valores.titol.trim(),
         descripcio: valores.descripcio.trim(),
         estat: valores.estat,
         prioritat: valores.prioritat,
         assignat: valores.assignat.trim()
-    });
+    };
 
-    window.location.hash = `#/incidencies/${nuevaIncidencia.id}`;
+    const ruta = window.location.hash;
+
+
+    if (ruta === "#/incidencies/nova") {
+        const nuevaIncidencia = crearIncidencia(datosIncidencia);
+
+        window.location.hash = `#/incidencies/${nuevaIncidencia.id}`;
+    }
+
+    else if (ruta.endsWith("/editar")) {
+        const id = ruta.substring(
+            "#/incidencies/".length,
+            ruta.length - "/editar".length
+        );
+
+        const incidencia = editarIncidencia(id, datosIncidencia);
+
+        if (incidencia) {
+            window.location.hash = `#/incidencies/${id}`;
+        }
+    }
 });
 
 render();

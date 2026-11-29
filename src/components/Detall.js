@@ -12,6 +12,10 @@ export function Detall({ incidencia }) {
         <p><strong>Fecha de creación:</strong> ${escaparHtml(incidencia.dataCreacio)}</p>
         <p><strong>Asignado:</strong> ${escaparHtml(incidencia.assignat)}</p>
 
+        <a href="#/incidencies/${escaparHtml(incidencia.id)}/editar">Editar</a>
+
+        <br><br>
+
         <a href="#/incidencies">Volver al listado</a>
     `;
 }
