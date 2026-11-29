@@ -6,7 +6,34 @@ const DADES_MOSTRA = [
     { id: "inc-5", titol: "Recuperació de fitxers", descripcio: "S'han esborrat fitxers importants.", estat: "tancat", prioritat: "alta", dataCreacio: "2025-09-23", assignat: "Carlos Ruiz" },
 ];
 
-let incidencies = DADES_MOSTRA;
+
+const CLAU_LOCAL = "gestor-incidencies";
+
+
+function carregarIncidencies() {
+    const dadesGuardades = localStorage.getItem(CLAU_LOCAL);
+
+    if (dadesGuardades === null) {
+        localStorage.setItem(CLAU_LOCAL, JSON.stringify(DADES_MOSTRA));
+        return DADES_MOSTRA;
+    }
+
+    const dades = JSON.parse(dadesGuardades);
+
+    if (!Array.isArray(dades)) {
+        throw new Error("Les dades desades no són vàlides.");
+    }
+
+    return dades;
+}
+
+
+function guardarIncidencies() {
+    localStorage.setItem(CLAU_LOCAL, JSON.stringify(incidencies));
+}
+
+let incidencies = carregarIncidencies();
+
 
 export function obtenirIncidencies() {
     return incidencies;
@@ -31,6 +58,7 @@ export function crearIncidencia(datos) {
     };
 
     incidencies.push(nuevaIncidencia);
+    guardarIncidencies();
 
     return nuevaIncidencia;
 }
@@ -51,6 +79,7 @@ export function editarIncidencia(id, datos) {
     incidencia.prioritat = datos.prioritat;
     incidencia.assignat = datos.assignat;
 
+    guardarIncidencies();
     return incidencia;
 }
 
@@ -65,6 +94,7 @@ export function eliminarIncidencia(id) {
     }
 
     incidencies.splice(indice, 1);
+    guardarIncidencies();
 
     return true;
 }
