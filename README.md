@@ -63,3 +63,39 @@ E01 en desenvolupament.
 ### Estat
 
 E02 - Navegació i vista de detall implementada.
+
+
+## E03 - Formulari d'alta i edició
+
+### Funcionalitats
+
+- Formulari per crear incidències.
+- Validació dels camps obligatoris.
+- Comprovació dels estats i prioritats.
+- Missatges d'error al formulari.
+- Conservació de les dades escrites quan hi ha errors.
+- Edició d'incidències existents.
+- Reutilització del mateix formulari per crear i editar.
+- Conservació de l'ID i la data de creació.
+- Opció de cancel·lar.
+
+### Fitxers modificats
+
+- `src/components/Formulari.js`: formulari reutilitzable.
+- `src/components/Detall.js`: enllaç d'edició.
+- `src/router.js`: ruta d'alta i edició.
+- `src/main.js`: validació i gestió dels formularis.
+- `src/services/incidenciesService.js`: crear i editar incidències.
+- `src/style.css`: estils de l'aplicació.
+
+### Comprovacions
+
+- Alta d'una incidència.
+- Validació de camps buits i amb espais.
+- Edició d'una incidència.
+- Conservació de l'ID i la data.
+- Cancel·lació sense modificar les dades.
+
+### Estat
+
+E03 - Formulari d'alta i edició implementat.
