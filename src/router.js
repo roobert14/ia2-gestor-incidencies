@@ -1,6 +1,6 @@
 import { Llistat } from "./components/Llistat.js";
-import { obtenirIncidencies } from "./services/incidenciesService.js";
-
+import { Detall } from "./components/Detall.js";
+import { obtenirIncidencies, obtenirIncidencia } from "./services/incidenciesService.js";
 
 export function vistaSegonsRuta() {
     const ruta = window.location.hash || "#/incidencies";
@@ -11,15 +11,24 @@ export function vistaSegonsRuta() {
         });
     }
 
+    // Mostrar el detalle
     if (ruta.startsWith("#/incidencies/")) {
+        const id = ruta.substring("#/incidencies/".length);
+        const incidencia = obtenirIncidencia(id);
+
+        if (incidencia) {
+            return Detall({ incidencia });
+        }
+
         return `
-            <h2>Detalle de la incidencia</h2>
-            <p>Vista de detalle en construcción.</p>
+            <h2>Incidència no trobada</h2>
+            <a href="#/incidencies">Tornar al llistat</a>
         `;
     }
 
+    // Ruta no encontrada
     return `
-        <h2>Vista no encontrada</h2>
-        <a href="#/incidencies">Volver al listado</a>
+        <h2>Vista no trobada</h2>
+        <a href="#/incidencies">Tornar al llistat</a>
     `;
 }
