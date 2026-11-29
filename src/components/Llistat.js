@@ -19,6 +19,9 @@ export function Llistat({ incidencies }) {
                 <td>${escaparHtml(incidencia.estat)}</td>
                 <td>${escaparHtml(incidencia.prioritat)}</td>
                 <td>${escaparHtml(incidencia.assignat)}</td>
+                <td>
+                    <a href="#/incidencies/${escaparHtml(incidencia.id)}">Veure</a>
+                </td>
             </tr>
         `;
     }
@@ -34,6 +37,7 @@ export function Llistat({ incidencies }) {
                     <th>Estat</th>
                     <th>Prioritat</th>
                     <th>Assignat</th>
+                    <th>Accions</th>
                 </tr>
             </thead>
 

@@ -1,15 +1,12 @@
-
 import "./style.css";
-
-import { Llistat } from "./components/Llistat.js";
-import { obtenirIncidencies } from "./services/incidenciesService.js";
+import { vistaSegonsRuta } from "./router.js";
 
 const app = document.querySelector("#app");
 
 function render() {
-    app.innerHTML = Llistat({
-        incidencies: obtenirIncidencies()
-    });
+    app.innerHTML = vistaSegonsRuta();
 }
+
+window.addEventListener("hashchange", render);
 
 render();
