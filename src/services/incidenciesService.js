@@ -19,3 +19,37 @@ export function obtenirIncidencia(id) {
     });
 }
 
+export function crearIncidencia(datos) {
+    const nuevaIncidencia = {
+        id: crypto.randomUUID(),
+        titol: datos.titol,
+        descripcio: datos.descripcio,
+        estat: datos.estat,
+        prioritat: datos.prioritat,
+        dataCreacio: new Date().toISOString().slice(0, 10),
+        assignat: datos.assignat
+    };
+
+    incidencies.push(nuevaIncidencia);
+
+    return nuevaIncidencia;
+}
+
+
+export function editarIncidencia(id, datos) {
+    const incidencia = incidencies.find(function(incidencia) {
+        return incidencia.id === id;
+    });
+
+    if (!incidencia) {
+        return null;
+    }
+
+    incidencia.titol = datos.titol;
+    incidencia.descripcio = datos.descripcio;
+    incidencia.estat = datos.estat;
+    incidencia.prioritat = datos.prioritat;
+    incidencia.assignat = datos.assignat;
+
+    return incidencia;
+}
