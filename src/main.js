@@ -2,16 +2,48 @@ import "./style.css";
 import { vistaSegonsRuta } from "./router.js";
 import { crearIncidencia, editarIncidencia, eliminarIncidencia } from "./services/incidenciesService.js";
 
-
 const app = document.querySelector("#app");
 
+let filtreEstat = "tots";
+
+
 function render(errors = {}, valores = {}) {
-    app.innerHTML = vistaSegonsRuta(errors, valores);
+    app.innerHTML = vistaSegonsRuta(errors, valores, filtreEstat);
 }
+
 
 window.addEventListener("hashchange", function() {
     render();
 });
+
+
+app.addEventListener("click", function(event) {
+    const boton = event.target.closest('[data-action="eliminar"]');
+
+    if (!boton) return;
+
+    const id = boton.dataset.id;
+
+    if (!confirm("Vols eliminar aquesta incidència?")) {
+        return;
+    }
+
+    eliminarIncidencia(id);
+
+    render();
+});
+
+
+app.addEventListener("change", function(event) {
+    const selector = event.target.closest("#filtre-estat");
+
+    if (!selector) return;
+
+    filtreEstat = selector.value;
+
+    render();
+});
+
 
 app.addEventListener("submit", function(event) {
     const formulario = event.target.closest('form[data-action="desar"]');
@@ -57,7 +89,6 @@ app.addEventListener("submit", function(event) {
         return;
     }
 
-
     const datosIncidencia = {
         titol: valores.titol.trim(),
         descripcio: valores.descripcio.trim(),
@@ -67,7 +98,6 @@ app.addEventListener("submit", function(event) {
     };
 
     const ruta = window.location.hash;
-
 
     if (ruta === "#/incidencies/nova") {
         const nuevaIncidencia = crearIncidencia(datosIncidencia);
@@ -89,20 +119,5 @@ app.addEventListener("submit", function(event) {
     }
 });
 
-app.addEventListener("click", function(event) {
-    const boton = event.target.closest('[data-action="eliminar"]');
-
-    if (!boton) return;
-
-    const id = boton.dataset.id;
-
-    if (!confirm("Vols eliminar aquesta incidència?")) {
-        return;
-    }
-
-    eliminarIncidencia(id);
-
-    render();
-});
 
 render();
