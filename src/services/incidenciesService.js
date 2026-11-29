@@ -11,3 +11,11 @@ let incidencies = DADES_MOSTRA;
 export function obtenirIncidencies() {
     return incidencies;
 }
+
+
+export function obtenirIncidencia(id) {
+    return incidencies.find(function(incidencia) {
+        return incidencia.id === id;
+    });
+}
+
