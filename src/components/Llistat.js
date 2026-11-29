@@ -1,11 +1,31 @@
 import { escaparHtml } from "../utils.js";
 
-export function Llistat({ incidencies }) {
+export function Llistat({ incidencies, totalIncidencies, filtre }) {
+
+    const selector = `
+        <label for="filtre-estat">Filtrar per estat:</label>
+
+        <select id="filtre-estat">
+            <option value="tots" ${filtre === "tots" ? "selected" : ""}>Tots</option>
+            <option value="obert" ${filtre === "obert" ? "selected" : ""}>Obert</option>
+            <option value="en procés" ${filtre === "en procés" ? "selected" : ""}>En procés</option>
+            <option value="tancat" ${filtre === "tancat" ? "selected" : ""}>Tancat</option>
+        </select>
+    `;
+
+    if (totalIncidencies === 0) {
+        return `
+            <h2>Incidències</h2>
+            ${selector}
+            <p>No hi ha incidències.</p>
+        `;
+    }
 
     if (incidencies.length === 0) {
         return `
             <h2>Incidències</h2>
-            <p>No hi ha incidències.</p>
+            ${selector}
+            <p>No hi ha incidències amb aquest estat.</p>
         `;
     }
 
@@ -21,6 +41,10 @@ export function Llistat({ incidencies }) {
                 <td>${escaparHtml(incidencia.assignat)}</td>
                 <td>
                     <a href="#/incidencies/${escaparHtml(incidencia.id)}">Veure</a>
+
+                    <button type="button" data-action="eliminar" data-id="${escaparHtml(incidencia.id)}">
+                        Eliminar
+                    </button>
                 </td>
             </tr>
         `;
@@ -28,6 +52,8 @@ export function Llistat({ incidencies }) {
 
     return `
         <h2>Incidències</h2>
+
+        ${selector}
 
         <table>
             <thead>

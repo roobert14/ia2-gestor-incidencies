@@ -3,13 +3,25 @@ import { Detall } from "./components/Detall.js";
 import { Formulari } from "./components/Formulari.js";
 import { obtenirIncidencies, obtenirIncidencia } from "./services/incidenciesService.js";
 
-// Elegir la vista según la ruta
-export function vistaSegonsRuta(errors = {}, valores = {}) {
+export function vistaSegonsRuta(errors = {}, valores = {}, filtreEstat = "tots") {
     const ruta = window.location.hash || "#/incidencies";
 
+
     if (ruta === "#/incidencies") {
+        const totes = obtenirIncidencies();
+
+        let filtrades = totes;
+
+        if (filtreEstat !== "tots") {
+            filtrades = totes.filter(function(incidencia) {
+                return incidencia.estat === filtreEstat;
+            });
+        }
+
         return Llistat({
-            incidencies: obtenirIncidencies()
+            incidencies: filtrades,
+            totalIncidencies: totes.length,
+            filtre: filtreEstat
         });
     }
 
@@ -33,8 +45,8 @@ export function vistaSegonsRuta(errors = {}, valores = {}) {
                 errors: errors,
                 valores: valores.titol !== undefined ? valores : incidencia,
                 editant: true
-        });
-}
+            });
+        }
 
         return `
             <h2>Incidència no trobada</h2>

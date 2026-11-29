@@ -99,3 +99,35 @@ E02 - Navegació i vista de detall implementada.
 ### Estat
 
 E03 - Formulari d'alta i edició implementat.
+
+
+## E04 - Eliminació i filtre per estat
+
+### Funcionalitats
+
+- Eliminar incidències amb confirmació.
+- Cancel·lar l'eliminació sense perdre dades.
+- Filtrar incidències per estat.
+- Mostrar totes les incidències.
+- Mostrar missatge quan no hi ha incidències.
+- Mostrar missatge quan el filtre no té resultats.
+
+### Fitxers modificats
+
+- `src/components/Llistat.js`: botó d'eliminació i filtre.
+- `src/main.js`: gestió dels clics i del filtre.
+- `src/router.js`: filtratge de les incidències.
+- `src/services/incidenciesService.js`: eliminació per ID.
+
+### Comprovacions
+
+- Eliminar una incidència.
+- Cancel·lar una eliminació.
+- Filtrar per tots els estats.
+- Editar una incidència que coincideix amb el filtre.
+- Eliminar totes les incidències.
+- Comprovar els missatges de resultats buits.
+
+### Estat
+
+E04 - Eliminació i filtre per estat implementats.

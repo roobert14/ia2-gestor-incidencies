@@ -53,3 +53,19 @@ export function editarIncidencia(id, datos) {
 
     return incidencia;
 }
+
+
+export function eliminarIncidencia(id) {
+    const indice = incidencies.findIndex(function(incidencia) {
+        return incidencia.id === id;
+    });
+
+    if (indice === -1) {
+        return false;
+    }
+
+    incidencies.splice(indice, 1);
+
+    return true;
+}
+
