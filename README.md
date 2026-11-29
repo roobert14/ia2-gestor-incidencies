@@ -131,3 +131,41 @@ E03 - Formulari d'alta i edició implementat.
 ### Estat
 
 E04 - Eliminació i filtre per estat implementats.
+
+
+## E05 - Persistència i versió final
+
+### Funcionalitats
+
+- Persistència de les incidències amb localStorage.
+- Recuperació de les dades en carregar l'aplicació.
+- Desament automàtic després de crear, editar i eliminar.
+- Conservació de la llista buida després d'eliminar totes les incidències.
+- Validació de les dades recuperades.
+- Control d'errors de lectura i escriptura.
+- Control de JSON incorrecte.
+- Missatges d'error quan no es poden llegir o desar les dades.
+- Recuperació de les dades en memòria quan falla un desament.
+
+### Fitxers modificats
+
+- `src/services/incidenciesService.js`: lectura, validació i escriptura de localStorage.
+- `src/main.js`: gestió dels errors de persistència.
+- `src/style.css`: estils dels missatges d'error.
+
+### Comprovacions
+
+- Crear una incidència i recarregar la pàgina.
+- Editar una incidència i comprovar que conserva els canvis.
+- Eliminar una incidència i recarregar.
+- Eliminar totes les incidències i comprovar que la llista continua buida.
+- Recarregar directament una vista de detall.
+- Comprovar les rutes amb Enrere i Endavant.
+- Comprovar el comportament davant JSON incorrecte.
+- Comprovar els errors de lectura i escriptura.
+- Comprovar que no es dupliquen els esdeveniments.
+- Executar `npm run build` i `npm run preview`.
+
+### Estat
+
+E05 - Persistència implementada. Versió final preparada per al lliurament.

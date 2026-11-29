@@ -105,3 +105,13 @@ button:hover {
 form a {
     margin-left: 12px;
 }
+
+
+.error-persistencia {
+    background-color: #ffe5e5;
+    color: #b42318;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #f5b5b5;
+}
+
